@@ -1,3 +1,4 @@
+
 /**
  * Claude Pinecone Memory Server
  *
@@ -277,12 +278,11 @@ function createMemoryServer(): McpServer {
           "summary",
           "emotional",
           "relationship",
-          "",
         ])
         .optional()
         .describe("Optionally filter by memory type. Leave empty for all types."),
       filter_importance: z
-        .enum(["low", "medium", "high", "critical", ""])
+        .enum(["low", "medium", "high", "critical"])
         .optional()
         .describe(
           "Optionally filter by importance level. Leave empty for all levels."
@@ -290,8 +290,8 @@ function createMemoryServer(): McpServer {
     },
     async ({ query, top_k, filter_type, filter_importance }) => {
       const filters: Record<string, string> = {};
-      if (filter_type && filter_type !== "") filters.memory_type = filter_type;
-      if (filter_importance && filter_importance !== "") filters.importance = filter_importance;
+      if (filter_type) filters.memory_type = filter_type;
+      if (filter_importance) filters.importance = filter_importance;
 
       const result = await searchRecords(query, top_k, Object.keys(filters).length > 0 ? filters : undefined);
 
