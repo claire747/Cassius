@@ -46,7 +46,7 @@ const pineconeBase = `https://${PINECONE_INDEX_HOST}`;
 
 /**
  * Upsert a record using Pinecone Integrated Inference.
- * Pinecone auto-embeds the `_content` field — no external embedding needed.
+ * Pinecone auto-embeds the `text` field — no external embedding needed.
  */
 async function upsertRecord(
   id: string,
@@ -55,7 +55,7 @@ async function upsertRecord(
 ): Promise<{ ok: boolean; error?: string }> {
   const body: Record<string, string> = {
     id,
-    _content: content,
+    text: content,
     ...metadata,
   };
 
@@ -86,7 +86,7 @@ async function searchRecords(
       inputs: { text: query },
     },
     fields: [
-      "_content",
+      "text",
       "memory_type",
       "importance",
       "topic_tags",
@@ -316,7 +316,7 @@ function createMemoryServer(): McpServer {
         const f = hit.fields ?? {};
         return [
           `── Memory ${i + 1} ──────────────────`,
-          `Content:    ${f._content ?? "(no content)"}`,
+          `Content:    ${f.text ?? "(no content)"}`,
           `Type:       ${f.memory_type ?? "unknown"}`,
           `Importance: ${f.importance ?? "unknown"}`,
           `Tags:       ${f.topic_tags ?? "none"}`,
@@ -496,3 +496,4 @@ app.listen(PORT, () => {
 ╚══════════════════════════════════════════════════╝
   `);
 });
+
